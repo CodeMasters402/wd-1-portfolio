@@ -1,0 +1,49 @@
+import { ArchitectureDiagram } from "@/components/architecture-diagram";
+import { ScreenshotGallery } from "@/components/screenshot-gallery";
+
+## Problem
+
+Recruiters spend under a minute on a portfolio. I needed one place that proves, with real numbers and real work, that I can do three jobs — data analysis, data engineering and web development — instead of asking a recruiter to take my word for it. The site also had to be the single link on my CV, LinkedIn and job applications.
+
+## Solution
+
+A fast, accessible Next.js site that leads with delivered work: 29,397 product photos delivered, 8,729-product catalogues, 150+ Fiverr reviews at 4.9 stars. Every project gets a case study written in MDX, the full list is filterable and searchable, and recruiters can download my CV or contact me without leaving the site.
+
+## Architecture
+
+<ArchitectureDiagram />
+
+## Tech stack
+
+- Next.js 15 (App Router), TypeScript, Tailwind CSS 4
+- shadcn/ui-style components, Framer Motion, next-themes (dark/light)
+- MDX case studies, Resend contact form, Vercel hosting
+
+## Key features
+
+- Home: hero with photo, real-number stats strip, skills in four groups, six featured projects, "How I work", contact CTA
+- Projects: all 15 projects with track filters (Data Analyst / Data Engineer / Web Developer), live search by title or technology, "No projects found" empty state
+- Case studies in MDX with architecture diagrams, results and screenshot galleries
+- Dark/light mode and a mobile slide-in menu; CV download on every page
+
+## Results and insights
+
+- First feature shipped and verified: `npm run lint` clean, `npm run build` clean, `/` and `/projects` return 200 from the production server
+- Playwright checks passed: filters return the right counts (Data Engineer → 5), search "kafka" finds the right projects, nonsense search shows "No projects found", dark-mode toggle applies, mobile hamburger opens the menu
+- Lesson that shaped the whole program: build step by step and stop after each feature so it can be tested — this site is itself the proof that the method works
+
+## Challenges and what I learned
+
+- `npx create-next-app` hung for ~73 minutes and was killed without creating anything — I scaffolded manually instead (npm install + hand-written configs)
+- framer-motion 12.23.24 broke the build because npm resolved motion-dom to 12.43.0 — pinned `motion-dom` to exactly 12.23.23, and now I pin every dependency version exactly
+- The installed eslint-config-next ships legacy configs, so `eslint.config.mjs` uses FlatCompat directly
+
+## Screenshots
+
+<ScreenshotGallery
+  images={[
+    { src: "/screenshots/home-light.png", alt: "Home page, light mode" },
+    { src: "/screenshots/home-dark.png", alt: "Home page, dark mode" },
+    { src: "/screenshots/projects.png", alt: "Projects page with filters and search" },
+  ]}
+/>
