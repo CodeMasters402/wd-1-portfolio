@@ -3,6 +3,8 @@
 import * as React from "react";
 import { Search, SearchX } from "lucide-react";
 import { ProjectCard } from "@/components/project-card";
+import { ClientProjectCard } from "@/components/client-project-card";
+import { CLIENT_PROJECTS } from "@/lib/client-projects";
 import { Button } from "@/components/ui/button";
 import { PROJECTS, TRACK_LABELS, type Track } from "@/lib/projects";
 import { cn } from "@/lib/utils";
@@ -115,6 +117,21 @@ export default function ProjectsPage() {
           </Button>
         </div>
       )}
+
+      {/* Client Projects — delivered work, shown anonymised. Kept separate
+          from the 15-project program above: no filters, no case studies. */}
+      <section className="mt-16 border-t border-zinc-200 pt-10 dark:border-zinc-800">
+        <h2 className="text-2xl font-bold tracking-tight">Client Projects</h2>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+          Delivered client work — real catalogues, built and handed over as
+          clean data files. Client names and details are kept private.
+        </p>
+        <div className="mt-6 grid gap-6 sm:grid-cols-2">
+          {CLIENT_PROJECTS.map((project) => (
+            <ClientProjectCard key={project.slug} project={project} />
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
