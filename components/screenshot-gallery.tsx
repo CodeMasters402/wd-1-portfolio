@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { X } from "lucide-react";
+import { Lightbox } from "@/components/lightbox";
 
 export interface GalleryImage {
   src: string;
@@ -11,28 +11,20 @@ export interface GalleryImage {
 
 /**
  * Screenshot gallery: thumbnails in a grid; clicking one opens the
- * full-size image in a lightbox (Escape or the × button closes it).
+ * full-size image in the shared lightbox (prev/next, counter, zoom,
+ * keyboard ← → Esc, swipe on touch screens).
  */
 export function ScreenshotGallery({ images }: { images: GalleryImage[] }) {
-  const [open, setOpen] = React.useState<GalleryImage | null>(null);
-
-  React.useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open ]);
+  const [openIndex, setOpenIndex] = React.useState<number | null>(null);
 
   return (
     <div className="mt-6">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        {images.map((img) => (
+        {images.map((img, i) => (
           <button
             key={img.src}
             type="button"
-            onClick={() => setOpen(img)}
+            onClick={() => setOpenIndex(i)}
             className="group overflow-hidden rounded-xl border border-zinc-200 text-left shadow-sm transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-zinc-800"
             aria-label={`Open full-size screenshot: ${img.alt}`}
           >
@@ -50,30 +42,13 @@ export function ScreenshotGallery({ images }: { images: GalleryImage[] }) {
         ))}
       </div>
 
-      {open && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Full-size screenshot: ${open.alt}`}
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4"
-          onClick={() => setOpen(null)}
-        >
-          <button
-            type="button"
-            onClick={() => setOpen(null)}
-            aria-label="Close full-size screenshot"
-            className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-zinc-900 hover:bg-zinc-200"
-          >
-            <X className="size-5" />
-          </button>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={open.src}
-            alt={open.alt}
-            className="max-h-[90vh] max-w-full rounded-lg object-contain"
-            onClick={(e) => e.stopPropagation()}
-          />
-        </div>
+      {openIndex !== null && (
+        <Lightbox
+          images={images}
+          index={openIndex}
+          title="Screenshot"
+          onClose={() => setOpenIndex(null)}
+        />
       )}
     </div>
   );

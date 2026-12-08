@@ -2,6 +2,8 @@ import Link from "next/link";
 import { BarChart3, Database, ExternalLink, Github, Globe } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ProjectGalleryButton } from "@/components/project-gallery-button";
+import { getGallery } from "@/lib/galleries";
 import { TRACK_LABELS, type Project, type Track } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +24,8 @@ const TRACK_GRADIENT: Record<Track, string> = {
 
 export function ProjectCard({ project }: { project: Project }) {
   const isPlaceholder = (url: string) => url === "#";
+  // Finished projects have a screenshot gallery; coming-soon ones don't.
+  const gallery = getGallery(project.slug);
 
   return (
     <article
@@ -114,6 +118,11 @@ export function ProjectCard({ project }: { project: Project }) {
             </Button>
           )}
         </div>
+        {gallery && (
+          <div className="mt-2">
+            <ProjectGalleryButton images={gallery} projectTitle={project.shortTitle} />
+          </div>
+        )}
       </div>
     </article>
   );
