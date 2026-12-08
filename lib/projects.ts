@@ -36,8 +36,8 @@ export const PROJECTS: Project[] = [
       "The site you're looking at: a fast, accessible portfolio showcasing all 15 projects with full case studies.",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "MDX"],
     status: "in-progress",
-    githubUrl: "#",
-    liveUrl: "#",
+    githubUrl: "https://github.com/CodeMasters402/wd-1-portfolio",
+    liveUrl: "https://wd-1-portfolio.vercel.app",
   },
   {
     slug: "da-1-ecommerce-dashboard",

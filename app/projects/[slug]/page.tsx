@@ -127,47 +127,22 @@ export default async function CaseStudyPage({
         <Body />
       </div>
 
-      {/* GitHub + live demo */}
+      {/* GitHub + live demo — shown only when the link exists */}
       <div className="mt-10 flex flex-wrap gap-3 border-t border-zinc-200 pt-8 dark:border-zinc-800">
-        <Button
-          asChild={!isPlaceholder(project.githubUrl)}
-          disabled={isPlaceholder(project.githubUrl)}
-          title={
-            isPlaceholder(project.githubUrl)
-              ? "GitHub repo — coming soon"
-              : "View on GitHub"
-          }
-        >
-          {isPlaceholder(project.githubUrl) ? (
-            <span>
-              <Github /> GitHub
-            </span>
-          ) : (
+        {!isPlaceholder(project.githubUrl) && (
+          <Button asChild title="View on GitHub">
             <a href={project.githubUrl} target="_blank" rel="noreferrer">
               <Github /> GitHub
             </a>
-          )}
-        </Button>
-        <Button
-          variant="outline"
-          asChild={!isPlaceholder(project.liveUrl)}
-          disabled={isPlaceholder(project.liveUrl)}
-          title={
-            isPlaceholder(project.liveUrl)
-              ? "Live demo — coming soon"
-              : "Open live demo"
-          }
-        >
-          {isPlaceholder(project.liveUrl) ? (
-            <span>
-              <ExternalLink /> Live demo
-            </span>
-          ) : (
+          </Button>
+        )}
+        {!isPlaceholder(project.liveUrl) && (
+          <Button variant="outline" asChild title="Open live demo">
             <a href={project.liveUrl} target="_blank" rel="noreferrer">
               <ExternalLink /> Live demo
             </a>
-          )}
-        </Button>
+          </Button>
+        )}
       </div>
 
       {/* Previous / Next */}

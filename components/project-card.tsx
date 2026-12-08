@@ -82,53 +82,37 @@ export function ProjectCard({ project }: { project: Project }) {
               Case study
             </Link>
           </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            asChild
-            className="flex-1"
-            title={
-              isPlaceholder(project.liveUrl)
-                ? "Live demo — coming soon"
-                : "Open live demo"
-            }
-          >
-            <a
-              href={isPlaceholder(project.liveUrl) ? undefined : project.liveUrl}
-              onClick={
-                isPlaceholder(project.liveUrl)
-                  ? (e) => e.preventDefault()
-                  : undefined
-              }
-              aria-disabled={isPlaceholder(project.liveUrl)}
+          {!isPlaceholder(project.liveUrl) && (
+            <Button
+              variant="outline"
+              size="sm"
+              asChild
+              className="flex-1"
+              title="Open live demo"
             >
-              <ExternalLink />
-              Live demo
-            </a>
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            asChild
-            title={
-              isPlaceholder(project.githubUrl)
-                ? "GitHub repo — coming soon"
-                : "View on GitHub"
-            }
-          >
-            <a
-              href={isPlaceholder(project.githubUrl) ? undefined : project.githubUrl}
-              onClick={
-                isPlaceholder(project.githubUrl)
-                  ? (e) => e.preventDefault()
-                  : undefined
-              }
-              aria-disabled={isPlaceholder(project.githubUrl)}
-              aria-label={`GitHub for ${project.shortTitle}`}
+              <a href={project.liveUrl} target="_blank" rel="noreferrer">
+                <ExternalLink />
+                Live demo
+              </a>
+            </Button>
+          )}
+          {!isPlaceholder(project.githubUrl) && (
+            <Button
+              variant="ghost"
+              size="sm"
+              asChild
+              title="View on GitHub"
             >
-              <Github />
-            </a>
-          </Button>
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`GitHub for ${project.shortTitle}`}
+              >
+                <Github />
+              </a>
+            </Button>
+          )}
         </div>
       </div>
     </article>
