@@ -1,9 +1,20 @@
-## What this project will cover
+## What this project does
 
-- Why employees leave and where the risk sits, from the IBM HR dataset
-- An Excel workbook built with openpyxl, plus a five-page Streamlit dashboard with drill-through
-- DAX-equivalent measures reproduced in Python
+- Explains why employees leave and who is likely to leave next — from the IBM HR Analytics Employee Attrition dataset of 1,470 employees (16.1% attrition rate)
+- An 8-sheet Excel workbook with live formulas and pivot-style sheets with charts, built with openpyxl
+- A five-page Streamlit dashboard: overview/KPIs, attrition deep-dive, overtime & workload, pay & satisfaction, and at-risk employees — plus a logistic-regression risk model that scores every current employee
 
-## Status
+## Key results
 
-Coming soon — this case study will be written once the project is built. No results, screenshots or links yet.
+- **Overall attrition: 16.1%** — 237 of 1,470 employees left.
+- **Overtime nearly triples attrition:** 30.5% for the 416 staff who work overtime vs 10.4% for the rest — and 53.6% of all leavers worked overtime. Among overtime staff, Sales Reps leave at 66.7%.
+- **Sales Representatives are the worst role:** 39.8% left (33 of 83); Lab Technicians 23.9%; Research Directors leave least at 2.5%. Sales department 20.6%, HR 19.1%, R&D 13.8%.
+- **Low pay predicts leaving:** 28.6% attrition under $3,000/month vs 5.6% above $12,000. Leavers earned $4,787/month on average vs $6,833 for stayers. The youngest leave fastest — 35.8% of 18–25 year olds.
+- **Cost:** leavers' annual payroll was $13,614,492. At a 50%-of-salary replacement assumption, replacing them costs an estimated **$6,807,246**.
+- **Risk model:** logistic regression, test ROC-AUC **0.824** (held-out test set, n=368). **174 current employees score high-risk (≥0.60)** and 242 medium-risk; if the 174 left, the replacement exposure is **$5,277,576**. Highest-risk: employee #1539, Research Director, risk score 0.939.
+- **Quality checks:** 14 automated tests pass; they re-derive the headline KPIs from the raw CSV and verify the workbook's sheets, formulas and charts.
+
+## Links
+
+- GitHub: https://github.com/CodeMasters402/da-3-hr-attrition-analytics
+- Live demo: https://da-3-hr-attrition-analytics.streamlit.app/
