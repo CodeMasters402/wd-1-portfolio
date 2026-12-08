@@ -1,6 +1,6 @@
 export type Track = "data-analyst" | "data-engineer" | "web-developer";
 
-export type ProjectStatus = "in-progress" | "coming-soon";
+export type ProjectStatus = "in-progress" | "coming-soon" | "completed";
 
 export interface Project {
   slug: string;
@@ -22,7 +22,8 @@ export const TRACK_LABELS: Record<Track, string> = {
 
 /**
  * All 15 projects in the portfolio program's build order.
- * Honest status: WD-1 is being built now; the other 14 are coming soon.
+ * Honest status: WD-1 is being built now; DA-1 and DE-1 are complete;
+ * the other 12 are coming soon.
  * No project links to a live demo or repo that does not exist yet.
  */
 export const PROJECTS: Project[] = [
@@ -46,8 +47,8 @@ export const PROJECTS: Project[] = [
     summary:
       "Sales, revenue and customer behaviour from the Brazilian Olist dataset, explored in SQL and shown in an interactive dashboard.",
     tech: ["PostgreSQL", "SQL", "pandas", "Streamlit"],
-    status: "coming-soon",
-    githubUrl: "#",
+    status: "completed",
+    githubUrl: "https://github.com/CodeMasters402/da-1-ecommerce-sales-dashboard",
     liveUrl: "#",
   },
   {
@@ -58,8 +59,8 @@ export const PROJECTS: Project[] = [
     summary:
       "Nightly batch pipeline turning raw NYC taxi Parquet files into a star-schema warehouse, modelled with dbt and orchestrated with Prefect.",
     tech: ["Python", "Prefect", "dbt", "PostgreSQL", "Streamlit"],
-    status: "coming-soon",
-    githubUrl: "#",
+    status: "completed",
+    githubUrl: "https://github.com/CodeMasters402/de-1-batch-etl-warehouse",
     liveUrl: "#",
   },
   {

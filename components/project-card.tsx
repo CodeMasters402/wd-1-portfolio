@@ -41,8 +41,12 @@ export function ProjectCard({ project }: { project: Project }) {
           <Badge variant="secondary">{TRACK_LABELS[project.track]}</Badge>
         </span>
         <span className="absolute right-3 top-3">
-          <Badge variant={project.status === "in-progress" ? "default" : "outline"}>
-            {project.status === "in-progress" ? "In progress" : "Coming soon"}
+          <Badge variant={project.status === "coming-soon" ? "outline" : "default"}>
+            {project.status === "in-progress"
+              ? "In progress"
+              : project.status === "completed"
+                ? "Completed"
+                : "Coming soon"}
           </Badge>
         </span>
       </div>

@@ -89,9 +89,13 @@ export default async function CaseStudyPage({
       <div className="mt-6 flex flex-wrap items-center gap-2">
         <Badge variant="secondary">{TRACK_LABELS[project.track]}</Badge>
         <Badge
-          variant={project.status === "in-progress" ? "default" : "outline"}
+          variant={project.status === "coming-soon" ? "outline" : "default"}
         >
-          {project.status === "in-progress" ? "In progress" : "Coming soon"}
+          {project.status === "in-progress"
+            ? "In progress"
+            : project.status === "completed"
+              ? "Completed"
+              : "Coming soon"}
         </Badge>
       </div>
 
