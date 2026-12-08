@@ -22,8 +22,8 @@ export const TRACK_LABELS: Record<Track, string> = {
 
 /**
  * All 15 projects in the portfolio program's build order.
- * Honest status: WD-1 is being built now; DA-1, DE-1 and DA-2 are complete;
- * the other 11 are coming soon.
+ * Honest status: WD-1 is being built now; DA-1, DE-1, DA-2 and DA-3 are complete;
+ * the other 10 are coming soon.
  * No project links to a live demo or repo that does not exist yet.
  */
 export const PROJECTS: Project[] = [
@@ -106,10 +106,10 @@ export const PROJECTS: Project[] = [
     track: "data-analyst",
     summary:
       "Why employees leave and where the risk sits, from the IBM HR dataset.",
-    tech: ["Excel", "SQL", "Streamlit"],
-    status: "coming-soon",
-    githubUrl: "#",
-    liveUrl: "#",
+    tech: ["Python", "pandas", "scikit-learn", "Excel", "Streamlit"],
+    status: "completed",
+    githubUrl: "https://github.com/CodeMasters402/da-3-hr-attrition-analytics",
+    liveUrl: "https://da-3-hr-attrition-analytics.streamlit.app/",
   },
   {
     slug: "wd-3-realtime-chat",
