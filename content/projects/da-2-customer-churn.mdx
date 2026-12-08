@@ -1,9 +1,19 @@
-## What this project will cover
+## What this project does
 
-- Which telecom customers are about to leave, and why — from the IBM Telco dataset
-- Logistic regression, random forest and XGBoost models with SHAP explanations, not just a score
-- A six-page Streamlit app, targeting ROC-AUC of 0.80 or better
+- Predicts which telecom customers are about to leave, and why — from the IBM Telco dataset of 7,010 customers (26.5% churn rate)
+- Logistic regression, random forest, XGBoost and LightGBM models, with SHAP explanations for every prediction — not just a score
+- A six-page Streamlit app: overview, EDA, model performance, SHAP explanations, a churn predictor (single customer + batch upload), and business recommendations
 
-## Status
+## Key results
 
-Coming soon — this case study will be written once the project is built. No results, screenshots or links yet.
+- **Best model:** tuned logistic regression (C=1.0) — test ROC-AUC **0.846**, recall 0.779, precision 0.512, F1 0.618 (held-out test set, n=1,402). Target was 0.80 or better — met.
+- **Model comparison (ROC-AUC):** logistic regression 0.846, XGBoost 0.839, LightGBM 0.836, random forest 0.836. Tuning the winner gained nothing — the default C=1.0 was already optimal.
+- **What drives churn (SHAP):** tenure, TotalCharges, fibre internet, and month-to-month contracts. Month-to-month customers churn at 42.6% vs 2.8% on two-year contracts; the first year is critical (tenure 0–12 months churns at 47.6%); churners pay $74.60/month on average vs $61.39 for customers who stay.
+- **Revenue at risk:** customers with churn probability above 0.6 account for **$182,976/month — 40.2% of monthly revenue**, about $2.20M annualised (2,337 high-risk customers, 33.3%).
+- **Retention plan:** three quantified actions worth an expected net saving of **$738,634/year**.
+- **Quality checks:** 9 automated tests pass; all 5 analysis notebooks run end to end with no errors.
+
+## Links
+
+- GitHub: https://github.com/CodeMasters402/da-2-customer-churn
+- No live demo yet — the Streamlit app runs locally (see the repo README).
