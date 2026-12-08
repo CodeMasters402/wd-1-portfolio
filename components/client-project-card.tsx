@@ -1,23 +1,34 @@
-import { Database } from "lucide-react";
+import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import type { ClientProject } from "@/lib/client-projects";
 
 /**
  * Static card for a delivered client project. Same card shell as
- * ProjectCard (gradient cover, badges, body) but no case-study, live-demo
+ * ProjectCard (cover, badges, body) but no case-study, live-demo
  * or GitHub links — client work is shown anonymised, with no links out.
+ * The cover is a real representative photo (local file under public/),
+ * with a top scrim so the badges stay readable on the photo.
  */
 export function ClientProjectCard({ project }: { project: ClientProject }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm transition-shadow hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900">
-      {/* Cover: data-engineer gradient, matching ProjectCard's track cover. */}
-      <div className="relative flex h-40 items-center justify-center bg-gradient-to-br from-blue-600 to-indigo-700 dark:from-blue-700 dark:to-indigo-800">
-        <Database className="size-10 text-white/90" />
+      {/* Cover: representative photo. */}
+      <div className="relative h-40">
+        <Image
+          src={project.image}
+          alt={project.imageAlt}
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-black/45 via-black/10 to-transparent" />
         <span className="absolute left-3 top-3">
           <Badge variant="secondary">Data Engineer</Badge>
         </span>
         <span className="absolute right-3 top-3">
-          <Badge variant="outline">Delivered</Badge>
+          <Badge variant="outline" className="border-white/70 bg-black/25 text-white">
+            Delivered
+          </Badge>
         </span>
       </div>
 
