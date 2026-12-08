@@ -75,6 +75,13 @@ export const GALLERIES: Record<string, GalleryImage[]> = {
     { src: "/gallery/wd-2-ecommerce-store/27-admin-categories.jpg", alt: "Admin — categories (6)" },
     { src: "/gallery/wd-2-ecommerce-store/28-admin-customers.jpg", alt: "Admin — customers (2)" },
   ],
+  "da-3-hr-attrition": [
+    { src: "/gallery/da-3-hr-attrition/01-overview.jpg", alt: "Overview — KPIs and attrition by department and role" },
+    { src: "/gallery/da-3-hr-attrition/02-deep-dive.jpg", alt: "Attrition deep-dive" },
+    { src: "/gallery/da-3-hr-attrition/03-overtime.jpg", alt: "Overtime & workload" },
+    { src: "/gallery/da-3-hr-attrition/04-pay.jpg", alt: "Pay & satisfaction" },
+    { src: "/gallery/da-3-hr-attrition/05-at-risk.jpg", alt: "At-risk employees" },
+  ],
 };
 
 /** Screenshots for a project slug, or undefined when it has no gallery yet. */
