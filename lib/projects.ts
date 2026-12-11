@@ -22,8 +22,8 @@ export const TRACK_LABELS: Record<Track, string> = {
 
 /**
  * All 15 projects in the portfolio program's build order.
- * Honest status: WD-1 is being built now; DA-1, DE-1, DA-2 and DA-3 are complete;
- * the other 10 are coming soon.
+ * Honest status: WD-1 is being built now; DA-1, DE-1, DA-2, WD-2, DE-4 and DA-3 are complete;
+ * the other 8 are coming soon.
  * No project links to a live demo or repo that does not exist yet.
  */
 export const PROJECTS: Project[] = [
@@ -82,8 +82,8 @@ export const PROJECTS: Project[] = [
     track: "web-developer",
     summary:
       "A complete online store: catalogue, cart, checkout, payments and an admin dashboard.",
-    tech: ["Next.js", "Prisma", "Supabase", "Auth.js", "Stripe"],
-    status: "coming-soon",
+    tech: ["Next.js", "Prisma", "PostgreSQL", "Auth.js", "Stripe"],
+    status: "completed",
     githubUrl: "#",
     liveUrl: "#",
   },
@@ -94,9 +94,9 @@ export const PROJECTS: Project[] = [
     track: "data-engineer",
     summary:
       "Daily weather data for 10 cities including Karachi, Lahore and Islamabad, ingested, validated and tested automatically.",
-    tech: ["Prefect", "DuckDB", "dbt", "Soda", "GitHub Actions"],
-    status: "coming-soon",
-    githubUrl: "#",
+    tech: ["Python", "Prefect", "DuckDB", "dbt", "Soda", "GitHub Actions"],
+    status: "completed",
+    githubUrl: "https://github.com/CodeMasters402/de-4-weather-api",
     liveUrl: "#",
   },
   {

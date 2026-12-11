@@ -82,6 +82,12 @@ export const GALLERIES: Record<string, GalleryImage[]> = {
     { src: "/gallery/da-3-hr-attrition/04-pay.jpg", alt: "Pay & satisfaction" },
     { src: "/gallery/da-3-hr-attrition/05-at-risk.jpg", alt: "At-risk employees" },
   ],
+  "de-4-api-ingestion-prefect": [
+    { src: "/gallery/de-4-api-ingestion-prefect/01-daily-avg-temperature.jpg", alt: "Daily average temperature by city — daily summary mart (real pipeline output)" },
+    { src: "/gallery/de-4-api-ingestion-prefect/02-current-conditions.jpg", alt: "Current conditions at run time — current-conditions mart" },
+    { src: "/gallery/de-4-api-ingestion-prefect/03-rain-and-wind.jpg", alt: "Rain and wind extremes across the 10 cities" },
+    { src: "/gallery/de-4-api-ingestion-prefect/04-hourly-pakistan-cities.jpg", alt: "Hourly temperature for Karachi, Lahore and Islamabad — raw layer" },
+  ],
 };
 
 /** Screenshots for a project slug, or undefined when it has no gallery yet. */
