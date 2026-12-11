@@ -1,8 +1,14 @@
-## What this project will cover
+## What this project does
 
-- A complete online store: catalogue, cart, checkout, payments and an admin dashboard
-- Next.js with Prisma and Neon/Supabase, Auth.js sign-in, Stripe in test mode, Cloudinary/UploadThing for images
+- NorthMart, a complete online store: customers browse, add to cart, pay with a test card and track orders, while an admin manages products, categories, orders and customers
+- Next.js 15 (App Router) with TypeScript and Tailwind CSS, Prisma over PostgreSQL, Auth.js sign-in, and Stripe Checkout in test mode
+- Seeded catalogue of 30 products across 6 categories, with filters, search, reviews from verified buyers, guest cart that merges on login, wishlist, and order-status timelines
 
-## Status
+## Key results
 
-Coming soon — this case study will be written once the project is built. No results, screenshots or links yet.
+- **28 routes/pages** across shop, auth, account and admin areas — all shown in the screenshot gallery on this card.
+- **Payments done safely:** a Stripe webhook marks orders paid, decrements stock and empties the cart; an order is never marked paid from the browser alone, and checkout re-checks stock before payment so quantities can never exceed what's available.
+- **Role-based admin:** dashboard with revenue, orders, customers, low-stock list and a 30-day sales chart; product/category/order/customer management, with order-status changes emailed to the customer.
+- **Security basics built in:** bcrypt-hashed passwords, server-side admin checks, Zod validation on every form, secrets only in environment variables.
+- **22/22 automated tests pass** (Vitest: cart totals, shipping rules, slugs, validation), re-run and verified on 8 Dec 2026.
+- Runs locally end to end; no public repo or live demo yet, so the gallery is the honest way to judge it.

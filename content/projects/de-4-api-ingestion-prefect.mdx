@@ -1,9 +1,19 @@
-## What this project will cover
+## What this project does
 
-- Daily weather data for 10 cities, including Karachi, Lahore and Islamabad, from Open-Meteo
-- Ingestion with Prefect, storage in DuckDB, modelling with dbt, data-quality checks with Soda
-- A GitHub Actions workflow that runs the pipeline daily
+- A daily pipeline that pulls live weather from the Open-Meteo API (free, no key) for 10 cities — including Karachi, Lahore and Islamabad — and loads it into DuckDB
+- Transforms the raw hourly data with dbt into a daily city summary mart and a current-conditions mart
+- Checks every run with Soda data-quality checks; any failure fails the whole run loudly, so bad data never silently lands in the marts
+- Orchestrated end to end by Prefect and scheduled daily at 06:00 UTC via GitHub Actions
 
-## Status
+## Key results
 
-Coming soon — this case study will be written once the project is built. No results, screenshots or links yet.
+- **Real run (8 Dec 2026, live API): 2,160 hourly rows ingested** — 216 per city, covering the past 2 days plus a 7-day forecast.
+- **dbt: 3/3 models built, 12/12 structural tests passed** (not-null and unique checks on staging and marts).
+- **Soda: 29/29 data-quality checks passed** — row counts, freshness under 30 hours, no duplicate (city, hour), temperature and wind ranges, exactly one current row per city.
+- **pytest: 9 passed**, including one end-to-end run against the live API.
+- **Marts produced:** 90-row daily summary (10 cities × 9 days) and a 10-row current-conditions table. Karachi's daily average ran 23.2–25.7 °C across the window while Islamabad sat near 9–12 °C.
+- **CI/CD:** GitHub Actions runs the full pipeline on a daily cron, on push to main, and on manual dispatch.
+
+## Links
+
+- GitHub: https://github.com/CodeMasters402/de-4-weather-api
