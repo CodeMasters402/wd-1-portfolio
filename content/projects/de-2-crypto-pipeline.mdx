@@ -1,8 +1,16 @@
-## What this project will cover
+## What this project does
 
-- CoinGecko prices polled every minute into DuckDB, with rolling aggregates on a live Streamlit dashboard
-- Python polling and DuckDB only — no Kafka, Spark or Java
+- Polls CoinGecko prices for 10 coins every minute with a Python poller and stores them in DuckDB
+- Computes rolling 60-minute aggregates (average, min, max, sample count) in DuckDB SQL
+- Serves a live Streamlit dashboard: latest prices, 24h change, per-coin chart and rolling stats
+- No Kafka, Spark or Java — the streaming-analytics story in a stack anyone can run with Python
 
-## Status
+## Key results
 
-Coming soon — this case study will be written once the project is built. No results, screenshots or links yet.
+- **Live ingest verified against CoinGecko: 40 rows across 4 polls** (10 coins per poll).
+- **pytest: 2/2 passed** — fetch parsing, storage, latest and rolling queries.
+- Dashboard screenshot and GIF generated from the real ingested data.
+
+## Links
+
+- GitHub repo: pending creation (local build complete, push queued)

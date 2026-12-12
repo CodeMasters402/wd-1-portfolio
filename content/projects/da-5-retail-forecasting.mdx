@@ -1,8 +1,27 @@
-## What this project will cover
+## Problem
 
-- Twelve-week sales forecasts for 45 stores from the Walmart dataset
-- SARIMA and Prophet models blended, shown in a Streamlit dashboard
+Retail planners need store-level weekly sales forecasts for staffing, inventory
+and promotions — especially around holidays, when forecast errors cost most.
+
+## What I built
+
+- Aggregated 421,570 Walmart department-week rows (45 stores, Feb 2010 – Oct 2012)
+  to store-week level: 6,435 rows, 143 weeks per store.
+- Backtested seasonal-naive, SARIMA(2,1,0)(1,0,0,52) and Prophet on the last
+  12 weeks of every store, scored on MAPE and holiday-weighted WMAE
+  (holiday weeks weighted 5x, the original competition metric).
+- Refit both models on full history and produced 12-week forecasts for all
+  45 stores (540 forecast rows), with a Streamlit dashboard for per-store
+  actual-vs-forecast charts and forecast totals.
+
+## Results
+
+Mean backtest across 45 stores: **SARIMA 3.51% MAPE** (WMAE $38,863),
+Prophet 4.40% ($46,395), seasonal-naive 5.46% ($56,385).
+SARIMA won 25 stores, Prophet 15, naive 5. With only 143 weeks per store,
+the parsimonious seasonal model generalised better than Prophet's flexible trend.
 
 ## Status
 
-Coming soon — this case study will be written once the project is built. No results, screenshots or links yet.
+Complete locally with tests (4/4) and dashboard screenshot. GitHub repo and
+live deploy pending — kept local per current workflow.

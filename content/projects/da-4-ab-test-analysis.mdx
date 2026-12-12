@@ -1,8 +1,17 @@
-## What this project will cover
+## What this project does
 
-- Did the new design actually win? A proper significance test on 588,000 users
-- z-test and power analysis with scipy/statsmodels, a Streamlit report app with calculators, and a decision memo
+- Answers "did the ad actually win?" with a proper two-proportion z-test on 588,101 users from the Kaggle Marketing A/B Testing dataset (CC0)
+- Power analysis and a sample-size calculator: how many users per group to detect a given effect at 80% power, and the achieved power at the current sample size
+- A Streamlit report app with conversion by most-ads day, plus a written decision memo with caveats
 
-## Status
+## Key results
 
-Coming soon — this case study will be written once the project is built. No results, screenshots or links yet.
+- **Ad conversion 2.55%** (14,423 / 564,577) vs **PSA control 1.79%** (420 / 23,524)
+- Difference **+0.77 percentage points** (95% CI +0.60 to +0.94), relative lift **+43.1%**, z = 7.37, p = 1.7e-13
+- Direction consistent across every day of the week
+- **Decision: ship the ad creative** — with caveats: 96/4 group imbalance makes the PSA estimate the noisy one, and with no revenue data, ROI is unproven
+- **pytest: 4/4 passed** — z-test against known values, no-difference case, sample-size monotonicity, power increasing with n
+
+## Links
+
+- GitHub repo: pending creation (local build complete, push queued)

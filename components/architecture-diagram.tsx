@@ -46,7 +46,7 @@ export function ArchitectureDiagram() {
           <div className={box}>
             <span className="font-semibold">lib/projects.ts</span>
             <span className="block text-xs text-zinc-500 dark:text-zinc-400">
-              All 15 projects, one source of truth
+              All 14 projects, one source of truth
             </span>
           </div>
           <div className={box}>

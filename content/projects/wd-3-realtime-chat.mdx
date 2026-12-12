@@ -1,8 +1,18 @@
-## What this project will cover
+## What this project does
 
-- Instant messaging with rooms, file uploads and JWT authentication
-- React/Vite frontend with a Node.js/Express/Socket.io backend and MongoDB Atlas
+- Full-stack real-time chat: React + Vite + TypeScript client, Node/Express + Socket.io server, MongoDB storage
+- JWT authentication with bcrypt-hashed passwords, protected routes and authenticated Socket.io handshake
+- 1:1 conversations with user search, unread counts, last-message preview and cursor-paginated history
+- Live messaging with typing indicators, online presence and read receipts (✓ sent / ✓✓ read)
+- File uploads in chat — 5MB limit, type allowlist (png/jpg/gif/webp/pdf/txt)
+- Zero-config dev database: with no `MONGODB_URI` set, the server runs on ephemeral in-memory MongoDB, so the app and tests run anywhere; set the URI for persistent Atlas storage
 
-## Status
+## Key results
 
-Coming soon — this case study will be written once the project is built. No results, screenshots or links yet.
+- **13/13 tests passed** (Vitest + Supertest + socket.io-client)
+- REST for accounts, history and uploads; persistent WebSocket channel for live delivery, presence and typing — the split real messaging products use
+
+## Links
+
+- GitHub: https://github.com/CodeMasters402/wd-3-realtime-chat
+- Live deploy pending (needs MongoDB Atlas + host)

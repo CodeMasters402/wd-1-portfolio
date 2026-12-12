@@ -14,7 +14,6 @@ import Wd3RealtimeChat from "@/content/projects/wd-3-realtime-chat.mdx";
 import De2CryptoPipeline from "@/content/projects/de-2-crypto-pipeline.mdx";
 import Da4AbTestAnalysis from "@/content/projects/da-4-ab-test-analysis.mdx";
 import Wd4KanbanSaas from "@/content/projects/wd-4-kanban-saas.mdx";
-import De3CloudDataLakeAws from "@/content/projects/de-3-cloud-data-lake-aws.mdx";
 import Da5RetailForecasting from "@/content/projects/da-5-retail-forecasting.mdx";
 import De5CdcPostgresScd2 from "@/content/projects/de-5-cdc-postgres-scd2.mdx";
 import Wd5JobBoard from "@/content/projects/wd-5-job-board.mdx";
@@ -34,7 +33,6 @@ const CASE_STUDIES: Record<string, CaseStudyBody> = {
   "de-2-crypto-pipeline": De2CryptoPipeline,
   "da-4-ab-test-analysis": Da4AbTestAnalysis,
   "wd-4-kanban-saas": Wd4KanbanSaas,
-  "de-3-cloud-data-lake-aws": De3CloudDataLakeAws,
   "da-5-retail-forecasting": Da5RetailForecasting,
   "de-5-cdc-postgres-scd2": De5CdcPostgresScd2,
   "wd-5-job-board": Wd5JobBoard,

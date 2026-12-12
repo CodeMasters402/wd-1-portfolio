@@ -88,6 +88,24 @@ export const GALLERIES: Record<string, GalleryImage[]> = {
     { src: "/gallery/de-4-api-ingestion-prefect/03-rain-and-wind.jpg", alt: "Rain and wind extremes across the 10 cities" },
     { src: "/gallery/de-4-api-ingestion-prefect/04-hourly-pakistan-cities.jpg", alt: "Hourly temperature for Karachi, Lahore and Islamabad — raw layer" },
   ],
+  "da-4-ab-test-analysis": [
+    { src: "/gallery/da-4-ab-test-analysis/01-conversion.jpg", alt: "Conversion Ad vs PSA with 95% CI, and by most-ads day (real data, 588,101 users)" },
+  ],
+  "wd-4-kanban-saas": [
+    { src: "/gallery/wd-4-kanban-saas/01-board.jpg", alt: "FlowBoard Kanban — five columns, drag-and-drop cards, completion stats (real running app)" },
+  ],
+  "da-5-retail-forecasting": [
+    { src: "/gallery/da-5-retail-forecasting/01-forecast.jpg", alt: "Store 1 actual vs SARIMA/Prophet 12-week forecast, and backtest MAPE across 45 stores (real data)" },
+  ],
+  "de-5-cdc-postgres-scd2": [
+    { src: "/gallery/de-5-cdc-postgres-scd2/01-scd2.jpg", alt: "dim_customer SCD Type 2 — 13 CDC changes become 11 versions, 5 current (real run)" },
+  ],
+  "wd-5-job-board": [
+    { src: "/gallery/wd-5-job-board/01-board.jpg", alt: "HireBoard — open jobs, application stats and job cards on live seeded API data (real running app)" },
+  ],
+  "de-2-crypto-pipeline": [
+    { src: "/gallery/de-2-crypto-pipeline/01-dashboard.jpg", alt: "Live dashboard — latest prices, 24h change and Bitcoin series (real ingested data)" },
+  ],
 };
 
 /** Screenshots for a project slug, or undefined when it has no gallery yet. */

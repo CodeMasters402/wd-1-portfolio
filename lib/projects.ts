@@ -21,9 +21,9 @@ export const TRACK_LABELS: Record<Track, string> = {
 };
 
 /**
- * All 15 projects in the portfolio program's build order.
- * Honest status: WD-1 is being built now; DA-1, DE-1, DA-2, WD-2, DE-4 and DA-3 are complete;
- * the other 8 are coming soon.
+ * All 14 projects in the portfolio program's build order.
+ * Honest status: WD-1 is being built now; DA-1, DE-1, DA-2, WD-2, DE-4, DA-3, WD-3,
+ * DE-2 and DA-4 are complete; the other 5 are coming soon.
  * No project links to a live demo or repo that does not exist yet.
  */
 export const PROJECTS: Project[] = [
@@ -33,7 +33,7 @@ export const PROJECTS: Project[] = [
     shortTitle: "Personal Portfolio Website",
     track: "web-developer",
     summary:
-      "The site you're looking at: a fast, accessible portfolio showcasing all 15 projects with full case studies.",
+      "The site you're looking at: a fast, accessible portfolio showcasing all 14 projects with full case studies.",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "MDX"],
     status: "in-progress",
     githubUrl: "https://github.com/CodeMasters402/wd-1-portfolio",
@@ -84,7 +84,7 @@ export const PROJECTS: Project[] = [
       "A complete online store: catalogue, cart, checkout, payments and an admin dashboard.",
     tech: ["Next.js", "Prisma", "PostgreSQL", "Auth.js", "Stripe"],
     status: "completed",
-    githubUrl: "#",
+    githubUrl: "https://github.com/CodeMasters402/wd-2-ecommerce-store",
     liveUrl: "#",
   },
   {
@@ -119,8 +119,8 @@ export const PROJECTS: Project[] = [
     summary:
       "Instant messaging with rooms, file uploads and JWT auth.",
     tech: ["React", "Node.js", "Socket.io", "MongoDB Atlas"],
-    status: "coming-soon",
-    githubUrl: "#",
+    status: "completed",
+    githubUrl: "https://github.com/CodeMasters402/wd-3-realtime-chat",
     liveUrl: "#",
   },
   {
@@ -131,8 +131,8 @@ export const PROJECTS: Project[] = [
     summary:
       "CoinGecko prices polled every minute into DuckDB, with rolling aggregates on a live Streamlit dashboard.",
     tech: ["Python", "DuckDB", "Streamlit"],
-    status: "coming-soon",
-    githubUrl: "#",
+    status: "completed",
+    githubUrl: "https://github.com/CodeMasters402/de-2-crypto-pipeline",
     liveUrl: "#",
   },
   {
@@ -141,10 +141,10 @@ export const PROJECTS: Project[] = [
     shortTitle: "Marketing A/B Test Analysis",
     track: "data-analyst",
     summary:
-      "Did the new design actually win? A proper significance test on 588,000 users, with a decision memo.",
+      "Did the ad actually win? A proper significance test on 588,101 users: +43.1% lift, with a decision memo.",
     tech: ["Python", "scipy", "Streamlit"],
-    status: "coming-soon",
-    githubUrl: "#",
+    status: "completed",
+    githubUrl: "https://github.com/CodeMasters402/da-4-ab-test-analysis",
     liveUrl: "#",
   },
   {
@@ -153,22 +153,10 @@ export const PROJECTS: Project[] = [
     shortTitle: "SaaS Kanban Board",
     track: "web-developer",
     summary:
-      "Boards, drag-and-drop cards and real-time collaboration for small teams.",
+      "FlowBoard: drag-and-drop Kanban for small teams, Supabase RLS + realtime schema, local demo mode.",
     tech: ["Next.js", "Supabase", "dnd-kit", "Playwright"],
-    status: "coming-soon",
-    githubUrl: "#",
-    liveUrl: "#",
-  },
-  {
-    slug: "de-3-cloud-data-lake-aws",
-    title: "DE-3 · Cloud Data Lake Medallion on AWS",
-    shortTitle: "Cloud Data Lake on AWS",
-    track: "data-engineer",
-    summary:
-      "Bronze, silver and gold layers over Chicago crime data, built with Terraform and serverless glue.",
-    tech: ["AWS S3", "Glue", "Athena", "Terraform"],
-    status: "coming-soon",
-    githubUrl: "#",
+    status: "completed",
+    githubUrl: "https://github.com/CodeMasters402/wd-4-kanban-saas",
     liveUrl: "#",
   },
   {
@@ -177,10 +165,10 @@ export const PROJECTS: Project[] = [
     shortTitle: "Retail Sales Forecasting",
     track: "data-analyst",
     summary:
-      "Twelve-week sales forecasts for 45 stores, blending classic and modern models.",
+      "SARIMA vs Prophet backtested on 45 Walmart stores: SARIMA 3.51% MAPE, 12-week forecasts for every store.",
     tech: ["Python", "SARIMA", "Prophet", "Streamlit"],
-    status: "coming-soon",
-    githubUrl: "#",
+    status: "completed",
+    githubUrl: "https://github.com/CodeMasters402/da-5-retail-forecasting",
     liveUrl: "#",
   },
   {
@@ -190,9 +178,9 @@ export const PROJECTS: Project[] = [
     track: "data-engineer",
     summary:
       "Every database change captured with native PostgreSQL logical replication and replayed into a warehouse with full history.",
-    tech: ["PostgreSQL", "dbt", "SCD Type 2"],
-    status: "coming-soon",
-    githubUrl: "#",
+    tech: ["PostgreSQL", "CDC", "SCD Type 2", "Python"],
+    status: "completed",
+    githubUrl: "https://github.com/CodeMasters402/de-5-cdc-scd2",
     liveUrl: "#",
   },
   {
@@ -201,10 +189,10 @@ export const PROJECTS: Project[] = [
     shortTitle: "Job Board + ATS",
     track: "web-developer",
     summary:
-      "Post a job, apply, and track every application from inbox to interview.",
-    tech: ["Next.js", "Django REST", "PostgreSQL"],
-    status: "coming-soon",
-    githubUrl: "#",
+      "HireBoard: job listings, CV applications and a five-stage applicant pipeline — Django REST + JWT + Swagger behind a Next.js frontend.",
+    tech: ["Next.js", "Django REST", "PostgreSQL", "JWT"],
+    status: "completed",
+    githubUrl: "https://github.com/CodeMasters402/wd-5-job-board",
     liveUrl: "#",
   },
 ];

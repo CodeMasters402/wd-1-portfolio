@@ -7,7 +7,7 @@ import { Footer } from "@/components/footer";
 export const metadata: Metadata = {
   title: "Muhammad Farhan Younas — Data Engineer & Project Manager",
   description:
-    "Portfolio of Muhammad Farhan Younas, data engineer and project manager, founder of CodeMasters. 15 projects across data analysis, data engineering and web development.",
+    "Portfolio of Muhammad Farhan Younas, data engineer and project manager, founder of CodeMasters. 14 projects across data analysis, data engineering and web development.",
   icons: { icon: "/favicon.svg" },
 };
 

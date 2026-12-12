@@ -176,7 +176,7 @@ export default function HomePage() {
           </h2>
           <Button variant="ghost" asChild>
             <Link href="/projects">
-              All 15 projects
+              All 14 projects
               <ArrowRight />
             </Link>
           </Button>
