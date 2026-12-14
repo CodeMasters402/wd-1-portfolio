@@ -1,8 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { Search, SearchX } from "lucide-react";
+import { LayoutGrid, Orbit, Search, SearchX } from "lucide-react";
 import { ProjectCard } from "@/components/project-card";
+import { SpiralGallery } from "@/components/spiral-gallery";
 import { ClientProjectCard } from "@/components/client-project-card";
 import { CLIENT_PROJECTS } from "@/lib/client-projects";
 import { Button } from "@/components/ui/button";
@@ -21,6 +22,7 @@ const FILTERS: { value: Filter; label: string }[] = [
 export default function ProjectsPage() {
   const [filter, setFilter] = React.useState<Filter>("all");
   const [query, setQuery] = React.useState("");
+  const [view, setView] = React.useState<"spiral" | "grid">("spiral");
 
   const filtered = React.useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -85,16 +87,49 @@ export default function ProjectsPage() {
         />
       </div>
 
-      <p className="mt-6 text-sm text-zinc-600 dark:text-zinc-400" aria-live="polite">
-        Showing {filtered.length} of {PROJECTS.length} projects
-      </p>
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-zinc-600 dark:text-zinc-400" aria-live="polite">
+          Showing {filtered.length} of {PROJECTS.length} projects
+        </p>
+        <div className="flex gap-2" aria-label="Project layout">
+          <Button
+            type="button"
+            variant={view === "spiral" ? "default" : "outline"}
+            size="sm"
+            aria-pressed={view === "spiral"}
+            onClick={() => setView("spiral")}
+          >
+            <Orbit />
+            Spiral
+          </Button>
+          <Button
+            type="button"
+            variant={view === "grid" ? "default" : "outline"}
+            size="sm"
+            aria-pressed={view === "grid"}
+            onClick={() => setView("grid")}
+          >
+            <LayoutGrid />
+            Grid
+          </Button>
+        </div>
+      </div>
 
       {filtered.length > 0 ? (
-        <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </div>
+        view === "spiral" ? (
+          <div className="mt-4">
+            <SpiralGallery
+              projects={filtered}
+              label="All portfolio projects spiral gallery"
+            />
+          </div>
+        ) : (
+          <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
+        )
       ) : (
         <div className="mt-4 flex flex-col items-center rounded-xl border border-dashed border-zinc-300 px-6 py-16 text-center dark:border-zinc-700">
           <SearchX className="size-10 text-zinc-400" />

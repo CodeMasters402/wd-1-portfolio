@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ProjectCard } from "@/components/project-card";
+import { SpiralGallery } from "@/components/spiral-gallery";
 import { FEATURED_PROJECTS } from "@/lib/projects";
 
 const SKILL_GROUPS: { title: string; skills: string[] }[] = [
@@ -181,10 +181,11 @@ export default function HomePage() {
             </Link>
           </Button>
         </div>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURED_PROJECTS.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
+        <div className="mt-6">
+          <SpiralGallery
+            projects={FEATURED_PROJECTS}
+            label="Featured projects spiral gallery"
+          />
         </div>
       </section>
 
