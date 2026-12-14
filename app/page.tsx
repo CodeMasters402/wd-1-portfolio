@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -13,6 +12,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ParallaxPhoto } from "@/components/parallax-photo";
 import { SpiralGallery } from "@/components/spiral-gallery";
 import { FEATURED_PROJECTS } from "@/lib/projects";
 
@@ -113,18 +113,9 @@ export default function HomePage() {
           <motion.div
             {...fadeUp}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className="mx-auto w-full max-w-xs"
+            className="w-full"
           >
-            <div className="overflow-hidden rounded-2xl border border-zinc-200 shadow-lg dark:border-zinc-800">
-              <Image
-                src="/photo.jpg"
-                alt="Muhammad Farhan Younas"
-                width={480}
-                height={600}
-                className="aspect-[4/5] w-full object-cover"
-                priority
-              />
-            </div>
+            <ParallaxPhoto />
           </motion.div>
         </div>
 
