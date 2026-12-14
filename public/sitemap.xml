@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://wd-1-portfolio.vercel.app/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>1</priority></url>
+<url><loc>https://wd-1-portfolio.vercel.app/projects</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+<url><loc>https://wd-1-portfolio.vercel.app/about</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://wd-1-portfolio.vercel.app/resume</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://wd-1-portfolio.vercel.app/contact</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://wd-1-portfolio.vercel.app/projects/wd-1-portfolio</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://wd-1-portfolio.vercel.app/projects/da-1-ecommerce-dashboard</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://wd-1-portfolio.vercel.app/projects/de-1-batch-etl-prefect</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://wd-1-portfolio.vercel.app/projects/da-2-customer-churn</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://wd-1-portfolio.vercel.app/projects/de-2-crypto-pipeline</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://wd-1-portfolio.vercel.app/projects/wd-2-ecommerce-store</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://wd-1-portfolio.vercel.app/projects/da-3-hr-attrition</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://wd-1-portfolio.vercel.app/projects/de-3-cloud-data-lake-aws</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://wd-1-portfolio.vercel.app/projects/wd-3-realtime-chat</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://wd-1-portfolio.vercel.app/projects/da-4-ab-test-analysis</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://wd-1-portfolio.vercel.app/projects/de-4-api-ingestion-prefect</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://wd-1-portfolio.vercel.app/projects/wd-4-kanban-saas</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://wd-1-portfolio.vercel.app/projects/da-5-retail-forecasting</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://wd-1-portfolio.vercel.app/projects/de-5-cdc-postgres-scd2</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+</urlset>
